@@ -1,0 +1,86 @@
+{
+  "note": "Evaluated on synthetic dataset (blue-pen Red channel + empty+X + filled+X). Use scripts/evaluate_real.py on photographed printed sheets for real-world validation.",
+  "dataset": {
+    "total_samples": 900,
+    "train_samples": 720,
+    "test_samples": 180,
+    "num_features": 15,
+    "classes": [
+      "empty",
+      "filled",
+      "crossed_out"
+    ],
+    "use_red_channel": true
+  },
+  "baseline_threshold": {
+    "t_low": 0.5074,
+    "t_high": 0.8662,
+    "accuracy": 0.7556,
+    "precision_macro": 0.7606,
+    "recall_macro": 0.7556,
+    "f1_macro": 0.7376
+  },
+  "rbf_svm": {
+    "best_params": {
+      "svm__C": 5.0,
+      "svm__gamma": 0.05
+    },
+    "cv_folds": 5,
+    "cv_f1_macro_mean": 0.9944,
+    "cv_f1_macro_std": 0.0052,
+    "test_accuracy": 0.9944,
+    "test_precision_macro": 0.9945,
+    "test_recall_macro": 0.9944,
+    "test_f1_macro": 0.9944,
+    "confusion_matrix": [
+      [
+        60,
+        0,
+        0
+      ],
+      [
+        0,
+        59,
+        1
+      ],
+      [
+        0,
+        0,
+        60
+      ]
+    ],
+    "classification_report": {
+      "empty": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 60.0
+      },
+      "filled": {
+        "precision": 1.0,
+        "recall": 0.9833333333333333,
+        "f1-score": 0.9915966386554622,
+        "support": 60.0
+      },
+      "crossed_out": {
+        "precision": 0.9836065573770492,
+        "recall": 1.0,
+        "f1-score": 0.9917355371900827,
+        "support": 60.0
+      },
+      "accuracy": 0.9944444444444445,
+      "macro avg": {
+        "precision": 0.9945355191256832,
+        "recall": 0.9944444444444445,
+        "f1-score": 0.9944440586151817,
+        "support": 180.0
+      },
+      "weighted avg": {
+        "precision": 0.994535519125683,
+        "recall": 0.9944444444444445,
+        "f1-score": 0.9944440586151817,
+        "support": 180.0
+      }
+    }
+  }
+}
